@@ -2,7 +2,7 @@
   "name": "cordova-plugin-image-resizer",
   "version": "1.0.1-dboho.0",
   "scripts": {
-    "version": "node -e \"fs.writeFileSync('plugin.xml', fs.readFileSync('plugin.xml','utf8').replace(/(<plugin[^>]*version=\\\")[^\\\"]*/, '$1' + process.env.npm_package_version))\" && git add plugin.xml",
+    "version": "node -e \"fs.writeFileSync('plugin.xml', fs.readFileSync('plugin.xml','utf8').replace(/(<plugin\\b[^>]*?\\bversion=['\\\"])[^'\\\"]*/, (_, m) => m + process.env.npm_package_version))\" && git add plugin.xml",
     "version:dev": "npm version prerelease --preid=dboho"
   },
   "description": "Cordova / Phonegap plugin for resizing images",
